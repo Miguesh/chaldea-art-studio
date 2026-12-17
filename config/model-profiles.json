@@ -1,0 +1,23 @@
+{
+  "profiles": [
+    {
+      "family": "Illustrious XL",
+      "checkpoint": null,
+      "resolutions": [[1216,832], [1024,1024], [832,1216]],
+      "positive_conventions": "Describe the scene with subject, light, depth and intended foreground.",
+      "negative_conventions": "Exclude figures, signatures, logos and text for empty environments.",
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 5.5,
+      "loras": [],
+      "reference_image": false,
+      "known_limitations": ["Local checkpoint identity and license require verification", "No native alpha"],
+      "upstream_references": {
+        "https://huggingface.co/OnomaAIResearch/Illustrious-XL-v1.1": "sdxl-license",
+        "https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0": "creativeml-openrail-m"
+      }
+    }
+  ]
+}
+

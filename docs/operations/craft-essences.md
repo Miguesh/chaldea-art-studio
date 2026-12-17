@@ -1,0 +1,22 @@
+# Operación de Craft Essences
+
+[Ejecutar un lote por tu cuenta en PowerShell](ejecutar-lotes-ce.md)
+
+1. Arranca CHALDE.AI con su catálogo y perfil NA en `127.0.0.1:8765`, Ollama en `127.0.0.1:11434` con `qwen3-vl:8b-instruct` y ComfyUI en `127.0.0.1:8188`. Arranca Art Studio con `.\scripts\Start-Studio.ps1 -ManagedRuntime` en Windows y abre [Craft Essences](http://127.0.0.1:8766/#craft-essences).
+2. Configura `STORAGE_PROVIDER=s3` y el R2 privado en `.env`. **Actualizar inventario** comprueba la colección seleccionada y la disponibilidad de las imágenes completas. Selecciona diez identidades elegibles, pulsa **Guardar selección** y usa **Iniciar o reanudar piloto** para ejecutar.
+3. Revisa observaciones, propuesta y prompts junto al original sin recortar. Elige **Escritorio** o **Móvil** para inspeccionar el montaje y abre ambos medios completos cuando necesites ver detalle. Editar o volver a analizar el brief crea una revisión del texto y conserva el fondo existente. Rechazar exige una nota. **Generar reemplazo** abre un nuevo intento con otra semilla. La aprobación asigna la revisión privada como versión preferida.
+4. La campaña se detiene en revisión. La preparación de otra etapa requiere las diez aprobaciones, una selección explícita de hasta 50 IDs y autorización expresa del usuario. En la API, `POST /api/v1/studio/craft-essences/expansion` recibe `{"catalog_ids":[123],"confirm_user_approval":true}` con IDs elegibles reales. `allow_pending_review: true` permite continuar si el lote previo terminó de generar y sigue en revisión. La preparación permanece pausada hasta `POST /api/v1/studio/craft-essences/run/resume`. La aprobación editorial y la preparación de la expansión son acciones distintas.
+
+Durante el análisis se comprueba que ComfyUI esté libre. Al terminar, el coordinador solicita a Ollama descargar este modelo de memoria y confirma su salida antes de enviar la generación por la cola. Evita enviar otros trabajos directamente a ComfyUI u Ollama mientras corre la campaña. **Pausar** detiene las nuevas etapas y deja recuperar el resultado de un trabajo que ya entró en ComfyUI. Si el proveedor pierde un trabajo del historial y de la cola, el resultado queda incierto y requiere conciliación.
+
+Usa **Reintentar etapa** para fallos confirmados. En sincronización reutiliza los mismos medios locales. Sobre un fallo confirmado de generación se conserva la semilla al reintentar. **Recuperar salida** valida el grafo y recupera un resultado exitoso del historial de ComfyUI con el mismo ID, si todavía existe. **Reintentar**, **Reconciliar** y **Recuperar salida** deben usarse desde la campaña para mantener su relación con el intento. Una verificación fallida deja la revisión fuera del manifiesto.
+
+Para repetir la comprobación sin generar, usa el Python del estudio con `scripts/verify_ce_pilot.py --checkpoint RUTA_DEL_CHECKPOINT`. El script lee el historial que ComfyUI aún conserva y comprueba todos los objetos mediante GET autenticado con R2. Puede recuperar temporalmente los medios en `.artstudio/ce-evidence`.
+
+Las inferencias nuevas registran en `DATA_DIR/ce-vision-usage.jsonl` tiempos y contadores de Ollama por llamada. El registro incluye reintentos y conserva un valor nulo si Ollama no devolvió un contador. El brief guarda el tiempo de análisis, y ComfyUI y R2 aportan sus tiempos de ejecución y sincronización. `scripts/report_ce_batch.py` usa el `run.json` del lote y esos registros para exportar un CSV y un informe por identidad. Los tokens de Ollama corresponden a la inferencia local.
+
+## Revisión rápida
+
+**Revisión rápida** abre los pendientes de uno en uno. Usa las flechas de la pantalla, las teclas ← y → o el gesto lateral en móvil. **Solo fondo** permite detectar figuras y artefactos sin la carta superpuesta. **Escritorio** y **Móvil** recuperan la composición. Para decidir, usa **Aprobar y asignar** o **Rechazar**. El rechazo permite elegir un motivo breve o escribir uno, y al guardar cualquier decisión se abre la siguiente carta pendiente. **Todos** permite volver a ver los resultados con decisión. La navegación deja intactas las decisiones.
+
+Usa **Abrir lista y detalles** para editar briefs, seleccionar revisiones históricas o iniciar un reemplazo. Si la revisión anterior ya estaba asignada, sigue disponible para el consumidor mientras se revisa el reemplazo. Aprobar el nuevo resultado cambia la asignación preferida.

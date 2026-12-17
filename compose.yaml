@@ -1,0 +1,31 @@
+services:
+  studio:
+    build: .
+    ports:
+      - "127.0.0.1:${STUDIO_PORT:-8766}:${STUDIO_PORT:-8766}"
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_CONTAINER: "true"
+      APP_PORT: "${STUDIO_PORT:-8766}"
+      DATA_DIR: /state
+      COMFYUI_BASE_URL: "${STUDIO_COMFYUI_URL:-http://host.docker.internal:8188}"
+      CE_SOURCE_URL: "${STUDIO_CE_SOURCE_URL:-http://127.0.0.1:8765}"
+      CE_OLLAMA_URL: "${STUDIO_OLLAMA_URL:-http://host.docker.internal:11434}"
+      CE_VISION_MODEL: "${CE_VISION_MODEL:-qwen3-vl:8b-instruct}"
+      STORAGE_PROVIDER: "${STORAGE_PROVIDER:-local}"
+      S3_ENDPOINT_URL: "${S3_ENDPOINT_URL:-}"
+      S3_BUCKET: "${S3_BUCKET:-}"
+      S3_REGION: "${S3_REGION:-}"
+      S3_ACCESS_KEY_ID: "${S3_ACCESS_KEY_ID:-}"
+      S3_SECRET_ACCESS_KEY: "${S3_SECRET_ACCESS_KEY:-}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - studio-state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; from urllib.request import urlopen; urlopen('http://127.0.0.1:' + os.environ['APP_PORT'] + '/api/v1/studio/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+volumes:
+  studio-state:

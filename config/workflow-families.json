@@ -1,0 +1,12 @@
+{
+  "contract_version": 1,
+  "families": [
+    {"id": "environment_text_to_image", "status": "verified", "template": "environment@1"},
+    {"id": "character_variation_text_to_image", "status": "planned", "inputs": ["checkpoint", "positive", "negative", "seed", "width", "height", "sampler", "scheduler", "steps", "cfg"], "output": "artwork"},
+    {"id": "reference_guided", "status": "implemented", "template": "environment@2", "inputs": ["reference_revision_id", "reference_weight", "checkpoint", "positive", "negative", "seed", "denoise"], "output": "artwork"},
+    {"id": "image_to_image", "status": "planned", "inputs": ["authorized_reference", "denoise", "checkpoint", "positive", "negative", "seed"], "output": "artwork"},
+    {"id": "upscaling", "status": "planned", "inputs": ["revision_id", "upscale_model", "target_width"], "output": "new_revision"},
+    {"id": "transparency", "status": "planned", "inputs": ["revision_id", "mask", "matting_model"], "output": "rgba_revision"}
+  ]
+}
+

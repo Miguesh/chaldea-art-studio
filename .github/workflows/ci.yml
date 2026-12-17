@@ -1,0 +1,31 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.11.11"
+      - run: uv python install 3.12
+      - run: uv sync --locked
+      - run: uv run --locked ruff check .
+      - run: uv run --locked mypy
+      - run: uv run --locked python -m pytest
+      - run: docker compose up -d --build --wait
+      - run: docker compose exec -T studio python scripts/smoke-container.py --report-dir /state/portfolio
+      - run: docker compose cp studio:/state/portfolio/. ./portfolio-results
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: portfolio-demo
+          path: portfolio-results
+          if-no-files-found: ignore
+      - if: always()
+        run: docker compose logs studio

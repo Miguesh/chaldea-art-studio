@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "consumer_id": "chalde-ai",
+  "editions": ["celestial"],
+  "assets": [
+    {
+      "asset_id": "00000000-0000-4000-8000-000000000001",
+      "revision_id": "00000000-0000-4000-8000-000000000002",
+      "revision": 1,
+      "title": "Ejemplo de entorno",
+      "library": "generated_environments",
+      "official": false,
+      "source_type": "generated",
+      "provenance": {"provider": "comfyui", "workflow_id": "environment", "workflow_version": 1},
+      "rights": "verified_distribution",
+      "assignment_id": "00000000-0000-4000-8000-000000000003",
+      "entity_type": "environment",
+      "entity_id": "demo-environment",
+      "region": "global",
+      "purpose": "hero-background",
+      "edition": "celestial",
+      "priority": 10,
+      "collection_id": null,
+      "media": [
+        {
+          "width": 1080,
+          "height": 739,
+          "mime": "image/webp",
+          "url": "https://cdn.example.invalid/published/demo/hero-1080.webp",
+          "bytes": 12345,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    }
+  ]
+}
+

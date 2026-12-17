@@ -1,0 +1,16 @@
+{
+  "id": "craft-essence-environment-v1",
+  "version": 1,
+  "workflow_id": "environment",
+  "workflow_version": 1,
+  "checkpoint": "Illustrious-XL-v2.0.safetensors",
+  "width": 1536,
+  "height": 864,
+  "steps": 35,
+  "cfg": 5.5,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "denoise": 1,
+  "batch_size": 1
+}
+

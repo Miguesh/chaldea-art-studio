@@ -1,0 +1,26 @@
+{
+  "id": "environment",
+  "version": 2,
+  "title": "Illustrious V2 · Prompt + imagen de referencia",
+  "family": "reference_guided",
+  "category": "servant_variations",
+  "graph": "illustrious_environment.api.V2.json",
+  "requires_reference": true,
+  "defaults": {"variants": 1},
+  "mapping": {
+    "positive": ["10", "text"],
+    "negative": ["11", "text"],
+    "seed": ["12", "seed"],
+    "steps": ["12", "steps"],
+    "cfg": ["12", "cfg"],
+    "sampler": ["12", "sampler_name"],
+    "scheduler": ["12", "scheduler"],
+    "width": ["13", "width"],
+    "height": ["13", "height"],
+    "checkpoint": ["15", "ckpt_name"],
+    "prefix": ["7", "filename_prefix"],
+    "denoise": ["12", "denoise"],
+    "reference_image": ["17", "image"],
+    "reference_weight": ["19", "weight"]
+  }
+}
